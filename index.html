@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SilvioLinux &amp; SinuxOS — Página Oficial</title>
+
+  <!-- Favicons (substitua pelos seus arquivos reais) -->
+  <!-- Se quiser usar apenas um, mantenha o que preferir e remova o outro -->
+  <link rel="icon" href="/assets/favicon-sl.ico" sizes="32x32" />
+  <link rel="icon" href="/assets/favicon-snos.ico" sizes="32x32" />
+
+  <!-- Meta: contato / suporte -->
+  <meta name="author" content="Silvio Ramalho Neto da Silva">
+  <meta name="description" content="Site oficial da distribuição SilvioLinux e SinuxOS — Downloads, EOL, repositórios e suporte.">
+
+  <style>
+    :root{
+      --bg:#0b0f13;
+      --card:#0f1720;
+      --muted:#9aa6b2;
+      --accent:#6ee7b7;
+      --accent-2:#60a5fa;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#061017);color:#e6eef6}
+    a{color:var(--accent-2);text-decoration:none}
+    header{display:flex;align-items:center;gap:18px;padding:22px 28px;border-bottom:1px solid rgba(255,255,255,0.03);backdrop-filter: blur(6px)}
+
+    /* logo placeholders (use imagens reais em /assets/) */
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:0 6px 20px rgba(0,0,0,0.6)
+    }
+    .logo.snos{background:linear-gradient(135deg,#f97316,#ef4444)}
+    .brand h1{font-size:18px;margin:0}
+    nav{margin-left:auto}
+    nav a{margin-left:16px;font-weight:600;color:var(--muted)}
+
+    .container{max-width:1100px;margin:28px auto;padding:18px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+    .card{background:var(--card);padding:22px;border-radius:var(--radius);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+
+    h2{margin-top:0}
+    .muted{color:var(--muted);font-size:14px}
+
+    .features{display:flex;gap:14px;flex-wrap:wrap}
+    .feature{flex:1;min-width:220px;padding:14px;background:var(--glass);border-radius:12px}
+
+    /* downloads list */
+    .downloads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+    .d-item{padding:14px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.02)}
+    .d-item h3{margin:0 0 6px 0}
+    .d-meta{font-size:13px;color:var(--muted)}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));font-weight:700;color:#022;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left}
+    .small{font-size:13px;color:var(--muted)}
+
+    footer{padding:26px;border-top:1px solid rgba(255,255,255,0.03);text-align:center;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+    }
+
+    /* visual badge for EOL notice */
+    .eol{background:linear-gradient(90deg,#ef4444,#f97316);color:white;padding:10px;border-radius:10px;font-weight:700}
+
+    /* simple footer grid */
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+
+    /* activation form styles (static form — servidor é necessário para enviar SMS/WhatsApp) */
+    .form-row{display:flex;gap:8px}
+    .form-row input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .note{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">SL</div>
+      <div>
+        <h1>SilvioLinux</h1>
+        <div class="small">Projeto pessoal — 2 bases &amp; SinuxOS</div>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home">Início</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#eol">FIM DO SUPORTE (EOL)</a>
+      <a href="#discontinue">Descontinuação</a>
+      <a href="#contact">Contato</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="card">
+        <h2>SilvioLinux &amp; SinuxOS</h2>
+        <p class="muted">Distribuições por Silvio Ramalho Neto da Silva — projeto pessoal com 2 Edições, LFS (OpenBox), e SinuxOS (Assembly) (STWM).</p>
+
+        <div class="features" style="margin-top:12px">
+          <div class="feature">
+            <strong>SilvioLinux</strong>
+            <div class="small">Gratuito — sem código de ativação.</div>
+          </div>
+          <div class="feature">
+            <strong>SinuxOS</strong>
+            <div class="small">Sistema feito do zero — ativação por código (15 dígitos) enviado por WhatsApp. Código expira em 24 horas.</div>
+          </div>
+          <div class="feature">
+            <strong>Repositórios</strong>
+            <div class="small">Scratchpkg pacotes em formato .scratchpkg &amp; Silviopkg — pacotes em formato .silviopkg</div>
+          </div>
+        </div>
+
+        <p style="margin-top:16px" class="small">Contato de suporte: <strong>silvioneto36762@gmail.com</strong> • Telefone/WhatsApp: <strong>+55 (28) 99963-2513</strong></p>
+
+        <p style="margin-top:10px"><a class="btn" href="#downloads">Ver Downloads</a></p>
+      </div>
+
+      <aside class="card">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div>
+            <strong>Últimos lançamentos</strong>
+            <div class="muted" style="margin-top:6px">Veja os repositórios para todos os builds (formato Ano-Mês-Dia e Beta tags).</div>
+          </div>
+
+          <div style="margin-top:10px">
+            <strong>Repositórios</strong>
+            <ul class="small" style="padding-left:18px;margin:8px 0">
+              <li><a href="https://github.com/SilvioNetoesBrasil/Scratchpkg-Packages/releases" target="_blank">Scratchpkg-Packages (releases)</a></li>
+              <li><a href="https://github.com/SilvioNetoesBrasil/Silviopkg-Packages/releases" target="_blank">Silviopkg-Packages (releases)</a></li>
+            </ul>
+          </div>
+
+          <div class="card" style="padding:12px">
+            <strong>SinuxOS — Ativação</strong>
+            <p class="small">Para instalar SinuxOS você precisa receber um código de ativação de 15 dígitos que expira em 24 horas. Preencha os dados do instalador e aguarde o código via WhatsApp.</p>
+            <p class="small eol" style="margin-top:8px">SilvioLinux é gratuito — não requer código.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Downloads -->
+    <section id="downloads" style="margin-top:18px">
+      <div class="card">
+        <h2>Downloads</h2>
+        <p class="muted">Escolha a edição e a arquitetura. As builds seguem o formato: <em>Ano-Mês-Dia</em> e podem ter tags Beta (ex: Beta 1).</p>
+
+        <div class="downloads" style="margin-top:12px">
+          <article class="d-item">
+            <h3>SilvioLinux — LFS Linux From Scratch (OpenBox) — 32-bit i686 & 64-bit x86_64</h3>
+            <div class="d-meta">Edição: Ultra Lite • Gerenciador: OpenBox • Pacotes: scratchpkg</div>
+            <p class="small" style="margin-top:8px">Arquivo: silviolinux-lfs-openbox-2025-09-04.iso</p>
+            <p style="margin-top:8px"><a class="btn" href="#" download>Baixar 32-Bit i686 Completa (Menos Recomendado)</a></p>
+            <p style="margin-top:8px"><a class="btn" href="#" download>Baixar 32-Bit i686 Minimal (PCs Antigos)</a></p>
+            <p style="margin-top:8px"><a class="btn" href="#" download>Baixar 64-Bit i686 Completa (Mais Recomendado)</a></p>
+          </article>
+
+          <article class="d-item">
+            <h3>SinuxOS — 16-bit i286</h3>
+            <div class="d-meta">Arquitetura: i286 • Formato: imagem de disquete (.img)</div>
+            <p class="small" style="margin-top:8px">Observação: SinuxOS requer código de ativação. Siga o instalador para solicitar o código.</p>
+            <p style="margin-top:8px"><a class="btn" href="#" download>Baixar imagem</a></p>
+          </article>
+
+          <!-- mais itens aqui, o site pode ser editado para listar todas as 8 bases -->
+        </div>
+
+        <div style="margin-top:14px">
+          <h3>Mais repositórios</h3>
+          <table>
+            <thead><tr><th>Repositório</th><th>Descrição</th></tr></thead>
+            <tbody>
+              <tr><td>Scratchpkg-Packages</td><td class="small">https://github.com/SilvioNetoesBrasil/Scratchpkg-Packages/releases</td></tr>
+              <tr><td>Silviopkg-Packages</td><td class="small">https://github.com/SilvioNetoesBrasil/Silviopkg-Packages/releases</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EOL -->
+    <section id="eol" style="margin-top:18px">
+      <div class="card">
+        <h2>FIM DO SUPORTE (EOL)</h2>
+        <p class="muted">Política de suporte: cada versão terá 7 anos de suporte. Após 7 anos, o suporte (atualizações de segurança, correções de bugs e suporte técnico) será encerrado às 20:30 na data de EOL.</p>
+
+        <div style="margin-top:12px">
+          <h3>O que acontece após o EOL?</h3>
+          <ul class="small">
+            <li>Não haverá mais atualizações de segurança e correções de bug.</li>
+            <li>O projeto pode ficar vulnerável a vírus, malware e ransomware.</li>
+            <li>Recomendamos atualizar para a versão mais recente.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:12px">
+          <h3>Tabela de EOL (exemplo)</h3>
+          <table>
+            <thead><tr><th>Versão</th><th>Data de Lançamento</th><th>Data EOL (7 anos)</th><th>Horário</th></tr></thead>
+            <tbody>
+              <tr><td>SilvioLinux 2022.09</td><td>2022-09-04</td><td>2029-09-04</td><td>20:30</td></tr>
+              <tr><td>SilvioLinux 2025.09</td><td>2025-09-04</td><td>2032-09-04</td><td>20:30</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Descontinuação -->
+    <section id="discontinue" style="margin-top:18px">
+      <div class="card">
+        <h2>Descontinuação do Projeto</h2>
+        <p class="muted">Data marcada para descontinuação: <strong>14 de novembro de 2099 às 14:30</strong>. O projeto será descontinuado após o mantenedor completar 93 anos de idade.</p>
+        <p class="small">Observação: esta é uma data informativa definida pelo mantenedor (Silvio Ramalho Neto da Silva).</p>
+      </div>
+    </section>
+
+    <!-- SinuxOS activation (static form) -->
+    <section id="activation" style="margin-top:18px">
+      <div class="card">
+        <h2>SinuxOS — Pedido de Código de Ativação</h2>
+        <p class="muted">Preencha os dados abaixo para solicitar o código de ativação. <strong>ATENÇÃO:</strong> Sem um servidor/serviço que envie o código por WhatsApp, este formulário só abre sua aplicação de email (mailto). Recomenda-se implementar um endpoint no servidor que integre com a API do WhatsApp ou serviço de SMS.</p>
+
+        <!-- Sem JavaScript: formulário que usa mailto como fallback -->
+        <form action="mailto:silvioneto36762@gmail.com" method="post" enctype="text/plain">
+          <div class="form-row">
+            <input type="text" name="nome" placeholder="Seu nome completo" required>
+            <input type="email" name="email" placeholder="Seu e-mail" required>
+          </div>
+          <div style="height:8px"></div>
+          <div class="form-row">
+            <input type="tel" name="telefone" placeholder="Seu número (ex: +5528999632513)" required>
+          </div>
+
+          <p class="note">Pressione <strong>Enviar Código de Ativação</strong> para abrir seu cliente de e-mail com os dados preenchidos. Para envio automático por WhatsApp é necessário um backend (ex: endpoint que chama a API do WhatsApp Business).</p>
+
+          <div style="margin-top:10px">
+            <button class="btn" type="submit">Enviar Código de Ativação</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact / Support -->
+    <section id="contact" style="margin-top:18px">
+      <div class="card grid">
+        <div>
+          <h2>Contato &amp; Suporte</h2>
+          <p class="small">E-mail: <strong>silvioneto36762@gmail.com</strong></p>
+          <p class="small">Telefone/WhatsApp: <strong>+55 (28) 99963-2513</strong></p>
+          <p class="small">Política de suporte: 7 anos por versão. Depois dessa janela o mantenedor não fornecerá atualizações.</p>
+        </div>
+
+        <aside>
+          <h3>Downloads de repositório</h3>
+          <p class="small"><a href="https://github.com/SilvioNetoesBrasil/Scratchpkg-Packages/releases" target="_blank">Scratchpkg-Packages - Releases</a></p>
+          <p class="small"><a href="https://github.com/SilvioNetoesBrasil/Silviopkg-Packages/releases" target="_blank">Silviopkg-Packages - Releases</a></p>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="small">© Silvio Ramalho Neto da Silva — SilvioLinux &amp; SinuxOS • Projeto pessoal</div>
+  </footer>
+</body>
+</html>
+
